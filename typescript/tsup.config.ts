@@ -20,6 +20,15 @@ export default defineConfig([{ // Define multiple entry points
     target: 'node18',
 },
 {
+    entry: ['src/modelcontextprotocol/server.ts'],
+    outDir: "mcp",
+    clean: false,
+    dts: false,
+    format: ['cjs'],
+    sourcemap: false,
+    target: 'node18',
+},
+{
     entry: ['src/langchain/index.ts'],
     outDir: "langchain",
     dts: true,

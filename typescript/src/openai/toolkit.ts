@@ -23,12 +23,12 @@ class PayPalAgentToolkit {
             isToolAllowed(tool, configuration)
         );
         this._paypal = new PayPalAPI(this.client, configuration.context);
-        this.tools = filteredTools.map((tool) => ({
+        this.tools = filteredTools.map((tool): ChatCompletionTool => ({
             type: 'function',
             function: {
                 name: tool.method,
                 description: tool.description,
-                parameters: zodToJsonSchema(tool.parameters),
+                parameters: zodToJsonSchema(tool.parameters as any),
             },
         }));
     }

@@ -45,12 +45,12 @@ class PayPalAgentToolkit {
             isToolAllowed(tool, configuration)
         );
         this._paypal = new PayPalAPI(this.client, configuration.context);
-        this.tools = filteredTools.map((tool) => ({
+        this.tools = filteredTools.map((tool): BedrockTool => ({
             toolSpec: {
                 name: tool.method,
                 description: tool.description,
                 inputSchema: {
-                    json: zodToJsonSchema(tool.parameters)
+                    json: zodToJsonSchema(tool.parameters as any)
                 }
             }
         }));
